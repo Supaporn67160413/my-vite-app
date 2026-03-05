@@ -187,6 +187,33 @@ function CommentCard({ author, message, date }) {
   );
 }
 
+function ProductCardBySupaporn({ name, price, inStock }) {
+  return (
+    <div
+      style={{
+        border: "1px solid #ddd",
+        padding: "15px",
+        margin: "10px",
+        borderRadius: "8px",
+        backgroundColor: "#f9f9f9",
+        width: "200px",
+      }}
+    >
+      <h3>{name}</h3>
+      <p>ราคา: {price}</p>
+      <h4
+        style={{
+          border: "1px solid #ddd",
+          padding: "10px",
+          backgroundColor: inStock ? "#b8ffbd" : "#ffb8b8",
+        }}
+      >
+        {inStock ? "มีสินค้า" : "หมด"}
+      </h4>
+    </div>
+  );
+}
+
 //Component หลัก
 export default function App() {
   //ข้อมูลนิสิต
@@ -315,6 +342,30 @@ export default function App() {
           />
         ))}
       </section>
+
+      {/* สินค้า */}
+      <section style={{ padding: "20px" }}>
+        <h2>ข้าวแกงหรรษา</h2>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+          }}
+        >
+          <ProductCardBySupaporn
+            name="ผัดกระเพราหมู"
+            price={50}
+            inStock={true}
+          />
+          <ProductCardBySupaporn
+            name="ต้มจืดผักกาดดอง"
+            price={60}
+            inStock={false}
+          />
+        </div>
+      </section>
+
       <Footer />
     </div>
   );
